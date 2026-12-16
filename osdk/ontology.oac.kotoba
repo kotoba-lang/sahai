@@ -1,0 +1,142 @@
+; Pure Kotoba S-form Companion Ontology for kotoba-lang/sahai
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology kotoba.lang.sahaileaseplacement.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :confirmed)
+  (:as-of "2026-12-16")
+  (:authority "kotoba-lang/sahai")
+  (:iri-base "https://itonami.cloud/ns/sahai-lease-placement#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :sahai-lease-placement/SahaiLease
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :sahai-lease-placement/entityId)
+    (:required [:sahai-lease-placement/entityId :sahai-lease-placement/tenantId :sahai-lease-placement/placementSlot :sahai-lease-placement/budgetCeiling :sahai-lease-placement/budgetConsumed :sahai-lease-placement/leaseEpoch :sahai-lease-placement/isActive])
+    (:invariant "A lease must never exceed its budgetCeiling; budgetConsumed <= budgetCeiling at all times.")
+    (:meaning "Governs the lifecycle and constraints of multi-tenant lease allocation."))
+
+  (class :sahai-lease-placement/SahaiCheckpoint
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :sahai-lease-placement/entityId)
+    (:required [:sahai-lease-placement/entityId :sahai-lease-placement/leaseEntityId :sahai-lease-placement/checkpointEpoch :sahai-lease-placement/storageBackend :sahai-lease-placement/payloadSizeBytes :sahai-lease-placement/isRecoverable :sahai-lease-placement/writtenAt])
+    (:invariant "No lease may operate under an epoch lower than the currentEpoch in the shared store.")
+    (:meaning "Encodes the epoch fencing rules from kotoba/sahai/fence.kotoba as pure Kotoba decision logic."))
+
+  (class :sahai-lease-placement/SahaiFenceEpoch
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :sahai-lease-placement/entityId)
+    (:required [:sahai-lease-placement/entityId :sahai-lease-placement/currentEpoch :sahai-lease-placement/fenceToken :sahai-lease-placement/isSealed :sahai-lease-placement/sealedAt :sahai-lease-placement/lastAdvanceAt])
+    (:invariant "A checkpoint is recoverable only if isRecoverable is true and its checkpointEpoch is greater than or equal to the last known recovery epoch.")
+    (:meaning "Defines the recovery semantics for durable checkpoints across memory, disk, B2, and composite backends."))
+
+  (class :sahai-lease-placement/SahaiAuditRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :sahai-lease-placement/entityId)
+    (:required [:sahai-lease-placement/entityId :sahai-lease-placement/eventType :sahai-lease-placement/actorId :sahai-lease-placement/relatedEntityId :sahai-lease-placement/detailPayload :sahai-lease-placement/occurredAt])
+    (:invariant "An audit record, once written, must never be modified or deleted; occurredAt is monotonically non-decreasing.")
+    (:meaning "Ensures audit records are append-only and tamper-evident."))
+
+  (class :sahai-lease-placement/SahaiTenderBridge
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :sahai-lease-placement/entityId)
+    (:required [:sahai-lease-placement/entityId :sahai-lease-placement/leaseEntityId :sahai-lease-placement/tenderId :sahai-lease-placement/r3AcceptanceGate :sahai-lease-placement/attemptCount :sahai-lease-placement/lastAttemptAt :sahai-lease-placement/isTerminal])
+    (:invariant "A tender bridge is terminal only when r3AcceptanceGate is false or attemptCount exceeds the configured maximum.")
+    (:meaning "Models the R3 acceptance gate that determines whether a tender placement is authorized."))
+
+  (class :sahai-lease-placement/SahaiFleetProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :sahai-lease-placement/entityId)
+    (:required [:sahai-lease-placement/entityId :sahai-lease-placement/profileName :sahai-lease-placement/maxConcurrentLeases :sahai-lease-placement/defaultBudgetCeiling :sahai-lease-placement/fencingEnabled])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A fleet-level configuration profile defining operational parameters for the Sahai placement system."))
+
+  (relation :sahai-lease-placement/leaseHasCheckpoint
+    (:from :sahai-lease-placement/SahaiLease)
+    (:to :sahai-lease-placement/SahaiCheckpoint)
+    (:foreign-key :sahai-lease-placement/entityId))
+
+  (relation :sahai-lease-placement/leaseBridgedToTender
+    (:from :sahai-lease-placement/SahaiLease)
+    (:to :sahai-lease-placement/SahaiTenderBridge)
+    (:foreign-key :sahai-lease-placement/entityId))
+
+  (relation :sahai-lease-placement/checkpointRecordedInAudit
+    (:from :sahai-lease-placement/SahaiCheckpoint)
+    (:to :sahai-lease-placement/SahaiAuditRecord)
+    (:foreign-key :sahai-lease-placement/entityId))
+
+  (relation :sahai-lease-placement/fenceEpochGovernsLease
+    (:from :sahai-lease-placement/SahaiFenceEpoch)
+    (:to :sahai-lease-placement/SahaiLease)
+    (:foreign-key :sahai-lease-placement/entityId))
+
+  (relation :sahai-lease-placement/fleetProfileConfiguresLease
+    (:from :sahai-lease-placement/SahaiFleetProfile)
+    (:to :sahai-lease-placement/SahaiLease)
+    (:foreign-key :sahai-lease-placement/entityId))
+
+  (cross-relation :sahai-lease-placement/sahaiLeasePlacementToRepositoryAnchor
+    (:from :sahai-lease-placement/SahaiLease)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :sahai-lease-placement/repositoryAnchorId))
+
+  (cross-relation :sahai-lease-placement/sahaiLeasePlacementToCanonicalParent
+    (:from :sahai-lease-placement/SahaiLease)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :sahai-lease-placement/canonicalTargetId))
+
+  (action :sahai-lease-placement/sahai-issue-lease
+    (:target :sahai-lease-placement/SahaiLease)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new SahaiLease record with tenant assignment, budget ceiling, and initial epoch fencing validation."))
+
+  (action :sahai-lease-placement/sahai-write-checkpoint
+    (:target :sahai-lease-placement/SahaiCheckpoint)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Persists a durable checkpoint for a lease at the current epoch, selecting the appropriate storage backend."))
+
+  (action :sahai-lease-placement/sahai-advance-fence-epoch
+    (:target :sahai-lease-placement/SahaiFenceEpoch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advances the shared-store epoch number and issues a new fence token, invalidating prior epoch holders."))
+
+  (action :sahai-lease-placement/sahai-record-audit-event
+    (:target :sahai-lease-placement/SahaiAuditRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit record capturing a placement decision, budget change, or recovery event."))
+
+  (action :sahai-lease-placement/sahai-attempt-tender-placement
+    (:target :sahai-lease-placement/SahaiTenderBridge)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a placement attempt from a lease to a Kotoba tender, evaluating the R3 acceptance gate."))
+
+  (action :sahai-lease-placement/sahai-update-fleet-profile
+    (:target :sahai-lease-placement/SahaiFleetProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Modifies operational parameters of a fleet profile including max concurrent leases and default budget ceiling."))
+
+)

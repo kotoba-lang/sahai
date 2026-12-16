@@ -1,0 +1,48 @@
+; Markdown Documentation OaC Manifest for kotoba-lang/sahai
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology kotoba.lang.sahaileaseplacement.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "kotoba-lang/sahai")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 6)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 1947)
+    (:md/sha256 "3acd6c2cefd79ee559f1818cf7572c563ef8a7546e1208777b042628c9920e79"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6195)
+    (:md/sha256 "c55ec04dd35fbf875b0ac517ffbc3247674d2a07b342086c83ad49a2db58fa54"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/maturity.md")
+    (:md/role :doc)
+    (:md/bytes 1151)
+    (:md/sha256 "8bd320c97e6d0a62da04b8084408cccf3d66da3756711466ff440a5c322ba85d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/stack-architecture.md")
+    (:md/role :spec)
+    (:md/bytes 2643)
+    (:md/sha256 "a5b64d63ada6702b1202c6a24e15104b91c464adf747ee49c892110c0c4c99e2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 1166)
+    (:md/sha256 "849a62dc2a5894e1cf97dbfa895ffb3c9b68895c95a584b7cbdc579af473a4e0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "hermes/profiles/sahai/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2677)
+    (:md/sha256 "129cdbe56221ab7a106605b08b38069aa9fdea3bf6b370f25373aa945fedbe4d"))
+
+)
