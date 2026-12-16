@@ -1,0 +1,98 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.kotoba-lang-sahai-v1",
+  "ontologyApiName": "kotobaLangSahai",
+  "ontologySha256": "f97e8daa5c9d4138cf0ec1c3cd634c16130313c8f7cb41f8ce3c2757e7720f63",
+  "ontologyMetadataSha256": "2ffc3e262cbc1f4b3cdb059fb5b17a7608967b48d6fb6faa35c82126b9f41f0d",
+  "sdkTreeSha256": "f062b472f2825d8b9b00764fadeb81b51ae09473c9a57d1859c78160a1635838",
+  "fileCount": 22,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "953c9d22e5e434ae223e374dc33f5942188e015f70ca2179acfd13a187e00406"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "50b64d20919b0cf3b39c998c04f58c1397cc5f45f6f3e362c56cb3e6341968f0"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "75fd7e7195cad8339fde918aa89f498e3aa64e9476c034d40883ee9b4551b5ec"
+    },
+    {
+      "path": "sdk/ontology/actions/sahaiAdvanceFenceEpoch.ts",
+      "sha256": "0fdf85f3d3b1ce2dfe6eaafa6f3241024e7b2779d47a98b85ea5e122e8c2fb97"
+    },
+    {
+      "path": "sdk/ontology/actions/sahaiAttemptTenderPlacement.ts",
+      "sha256": "a5734b9fbf67ed73dc7fdfdf2a4534545140563362e8590e73097e5e503f9b3e"
+    },
+    {
+      "path": "sdk/ontology/actions/sahaiIssueLease.ts",
+      "sha256": "a1f6bbe1f8768264e776a81cafb063e9fc444cabff7768894afb4aca59119678"
+    },
+    {
+      "path": "sdk/ontology/actions/sahaiRecordAuditEvent.ts",
+      "sha256": "c0c8bd23fd91e0fac7747410d6c3d373d9a9f50728d740a6d1a5ad4c896c90f4"
+    },
+    {
+      "path": "sdk/ontology/actions/sahaiUpdateFleetProfile.ts",
+      "sha256": "bf2640019044f8e3b350beac4860941d902dc7842c137319b6b00f424d353bc6"
+    },
+    {
+      "path": "sdk/ontology/actions/sahaiWriteCheckpoint.ts",
+      "sha256": "b4836842a1a0dc9971f17ea6ab48922a7f553e99c7363773ffe53bb1d638de35"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "8599af6b53043c8b771ac3fb38af449feee2674ad57cbefed0fb70e8d285cdf0"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "6a7d6cffd8a77040652ee5b6d81103c4a1ec4c4b865c7b08a1cdadc6db80bf16"
+    },
+    {
+      "path": "sdk/ontology/objects/SahaiAuditRecord.ts",
+      "sha256": "6e57d2b43a4b6f8ab328bff75aed83bdb7c7675874f7783d1c6c866ba2547f61"
+    },
+    {
+      "path": "sdk/ontology/objects/SahaiCheckpoint.ts",
+      "sha256": "ec7e62f2e48b57cfba09b35859f6e11bec48f07eaeae308c6b78b73f11c88ffb"
+    },
+    {
+      "path": "sdk/ontology/objects/SahaiFenceEpoch.ts",
+      "sha256": "cdda2ee081244977843c75d6c71de0e599025512657e12edefb4026bd282a9b4"
+    },
+    {
+      "path": "sdk/ontology/objects/SahaiFleetProfile.ts",
+      "sha256": "b42172bd3fa6b722c8508a7a56820036bf402368f53e1cf68072d0bd00293f15"
+    },
+    {
+      "path": "sdk/ontology/objects/SahaiLease.ts",
+      "sha256": "2067fd42891239012f15d6ab253f9289046f6f653e2625e86fc9118330d14264"
+    },
+    {
+      "path": "sdk/ontology/objects/SahaiTenderBridge.ts",
+      "sha256": "4db8fed161069b75938e81f486f0c1db238077e190f6ebb068cf67d67d8855ca"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "88d7d615c38545829e4983050a99798edffb2959633efa02627011a3d1c9e007"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
